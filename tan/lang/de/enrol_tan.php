@@ -1,0 +1,37 @@
+<?php
+defined('MOODLE_INTERNAL') || die();
+
+$string['pluginname'] = 'TAN-Einschreibung';
+$string['status'] = 'TAN-Einschreibung aktivieren';
+$string['assignrole'] = 'Rolle zuweisen';
+$string['enrolperiod'] = 'Einschreibedauer';
+$string['tan:config'] = 'TAN-Einschreibungsinstanzen konfigurieren';
+$string['notarget'] = 'Keine Übertragung konfiguriert';
+$string['target'] = 'Ziel-Selbsteinschreibung bei Kontoumwandlung (explizite Freigabe, auch bei Einschreibeschlüssel)';
+$string['invalidrole'] = 'Nur zuweisbare Teilnehmerrollen sind zulässig.';
+$string['invalidtarget'] = 'Ungültige Zieleinschreibung.';
+$string['transferblocked'] = 'Die Einschreibung kann nicht sicher übertragen werden. Bitte wenden Sie sich an die Kursverwaltung.';
+$string['tan:manage'] = 'TAN-Einschreibungen verwalten';
+$string['tan:unenrol'] = 'TAN-Einschreibungen entfernen';
+$string['privacy:metadata'] = 'Einschreibungen werden ausschließlich durch Moodle-Kernfunktionen gespeichert.';
+$string['classroom'] = 'TAN Classroom';
+$string['classroom_enabled'] = 'Classroom-Sitzungen aktivieren';
+$string['classroom_max'] = 'Maximale Teilnehmerzahl je Sitzung';
+$string['classroom_duration'] = 'Registrierungszeitfenster (Minuten)';
+$string['classroom_parallel'] = 'Maximal gleichzeitig aktive Sitzungen je Kurs';
+$string['allowedroles'] = 'Freigegebene Rollen für öffentliche TAN-Einschreibung';
+$string['allowedroles_desc'] = 'Nur Rollen mit Lernendenrechten freigeben. Diese Rollen werden öffentlich zugänglichen TAN-Konten zugewiesen.';
+$string['classroom_busy'] = 'Classroom ist ausgelastet. Bitte erneut versuchen.';
+$string['classroom_unavailable'] = 'Classroom ist nicht verfügbar.';
+$string['classroom_limits'] = 'Die Classroom-Einstellungen überschreiten die erlaubten Grenzen.';
+$string['classroom_full'] = 'Diese Sitzung ist voll oder geschlossen. Bestehende Konten können sich weiterhin über den normalen TAN-Link anmelden.';
+$string['classroom_name'] = 'Sitzungsname';
+$string['classroom_capacity'] = 'Maximale Teilnehmerzahl';
+$string['classroom_create'] = 'Sitzung erstellen';
+$string['classroom_increase'] = 'Kontingent erhöhen';
+$string['classroom_close'] = 'Sitzung schließen';
+$string['tan:classroom'] = 'TAN-Classroom-Sitzungen verwalten';
+$string['privacy:classroom'] = 'Classroom-Teilnahmedaten';
+$string['privacy:userid'] = 'Benutzer-ID';
+$string['privacy:session'] = 'Classroom-Sitzungs-ID';
+$string['classroom_cleanup'] = 'Abgelaufene Classroom-Sitzungsdaten löschen';

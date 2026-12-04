@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="enrol/tan/db" VERSION="20261203" COMMENT="Classroom sessions" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd">
+<TABLES>
+<TABLE NAME="enrol_tan_classroom" COMMENT="Temporary classroom admission links">
+<FIELDS>
+<FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+<FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+<FIELD NAME="name" TYPE="char" LENGTH="100" NOTNULL="true" DEFAULT=""/>
+<FIELD NAME="token" TYPE="char" LENGTH="64" NOTNULL="true"/>
+<FIELD NAME="capacity" TYPE="int" LENGTH="10" NOTNULL="true"/>
+<FIELD NAME="expires" TYPE="int" LENGTH="10" NOTNULL="true"/>
+<FIELD NAME="closed" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0"/>
+</FIELDS><KEYS><KEY NAME="primary" TYPE="primary" FIELDS="id"/></KEYS>
+<INDEXES><INDEX NAME="token" UNIQUE="true" FIELDS="token"/><INDEX NAME="courseid" UNIQUE="false" FIELDS="courseid"/></INDEXES>
+</TABLE>
+<TABLE NAME="enrol_tan_classmember" COMMENT="Unique accounts admitted to a classroom">
+<FIELDS><FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+<FIELD NAME="classroomid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+<FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true"/>
+</FIELDS><KEYS><KEY NAME="primary" TYPE="primary" FIELDS="id"/></KEYS>
+<INDEXES><INDEX NAME="member" UNIQUE="true" FIELDS="classroomid, userid"/><INDEX NAME="userid" UNIQUE="false" FIELDS="userid"/></INDEXES>
+</TABLE>
+</TABLES></XMLDB>

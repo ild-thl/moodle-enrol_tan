@@ -1,0 +1,37 @@
+<?php
+defined('MOODLE_INTERNAL') || die();
+
+$string['pluginname'] = 'TAN enrolment';
+$string['status'] = 'Enable TAN enrolment';
+$string['assignrole'] = 'Assign role';
+$string['enrolperiod'] = 'Enrolment duration';
+$string['tan:config'] = 'Configure TAN enrolment instances';
+$string['notarget'] = 'No transfer configured';
+$string['target'] = 'Target self enrolment on account conversion (explicit authorisation, including enrolment keys)';
+$string['invalidrole'] = 'Only assignable student roles are allowed.';
+$string['invalidtarget'] = 'Invalid target enrolment.';
+$string['transferblocked'] = 'Enrolment cannot be safely transferred. Contact the course administrator.';
+$string['tan:manage'] = 'Manage TAN enrolments';
+$string['tan:unenrol'] = 'Remove TAN enrolments';
+$string['privacy:metadata'] = 'Enrolments are stored exclusively by Moodle core.';
+$string['classroom'] = 'TAN Classroom';
+$string['classroom_enabled'] = 'Enable classroom sessions';
+$string['classroom_max'] = 'Maximum participants per session';
+$string['classroom_duration'] = 'Registration window (minutes)';
+$string['classroom_parallel'] = 'Maximum active sessions per course';
+$string['allowedroles'] = 'Roles permitted for public TAN enrolment';
+$string['allowedroles_desc'] = 'Only select roles with learner-level permissions. These roles are granted to anyone who can use public TAN enrolment.';
+$string['classroom_busy'] = 'Classroom is busy. Please try again.';
+$string['classroom_unavailable'] = 'Classroom is not available.';
+$string['classroom_limits'] = 'Classroom settings exceed the permitted limits.';
+$string['classroom_full'] = 'This classroom is full or closed. Existing accounts can still sign in using the normal TAN link.';
+$string['classroom_name'] = 'Session name';
+$string['classroom_capacity'] = 'Maximum participants';
+$string['classroom_create'] = 'Create session';
+$string['classroom_increase'] = 'Increase capacity';
+$string['classroom_close'] = 'Close session';
+$string['tan:classroom'] = 'Manage TAN classroom sessions';
+$string['privacy:classroom'] = 'Classroom admission records';
+$string['privacy:userid'] = 'User ID';
+$string['privacy:session'] = 'Classroom session ID';
+$string['classroom_cleanup'] = 'Delete expired classroom session records';
