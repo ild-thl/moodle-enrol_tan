@@ -1,0 +1,2 @@
+# auth_tan 2.1-beta
+Requires Moodle 4.4+ and enrol_tan 2.1-beta. Tested by syntax check only; deploy in a test instance first. Existing 96-bit TANs remain valid. Account conversion keeps course enrolments unchanged. The email link is single-use, valid for 24 hours, and may be opened on another browser. Automatic sign-in is disabled when Moodle MFA or an alternate login URL is configured. Cleanup starts in simulation mode after upgrading. Existing retention and rate settings are preserved. See the accompanying German installation and test guide.

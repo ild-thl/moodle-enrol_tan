@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<XMLDB PATH="auth/tan/db" VERSION="20261203" COMMENT="TAN authentication and short-lived security data" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd">
+  <TABLES>
+    <TABLE NAME="auth_tan_sessions" COMMENT="Stores hashed TAN mappings to pseudonymous users">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true" />
+        <FIELD NAME="tanhash" TYPE="char" LENGTH="64" NOTNULL="true" COMMENT="SHA256 hash of the TAN" />
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" COMMENT="Moodle user ID of the ghost user" />
+        <FIELD NAME="ip" TYPE="char" LENGTH="45" NOTNULL="true" DEFAULT="" COMMENT="Legacy IP field retained for upgrade compatibility" />
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" />
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id" />
+        <KEY NAME="tanhash" TYPE="unique" FIELDS="tanhash" />
+      </KEYS>
+    </TABLE>
+    <TABLE NAME="auth_tan_pending" COMMENT="Temporary TAN security data">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true" />
+        <FIELD NAME="userid" TYPE="int" NOTNULL="true" LENGTH="10" />
+        <FIELD NAME="tokenhash" TYPE="char" NOTNULL="true" LENGTH="64" />
+        <FIELD NAME="payload" TYPE="text" NOTNULL="true" />
+        <FIELD NAME="expires" TYPE="int" NOTNULL="true" LENGTH="10" />
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id" />
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="userid" UNIQUE="true" FIELDS="userid" />
+        <INDEX NAME="expires" UNIQUE="false" FIELDS="expires" />
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="auth_tan_attempts" COMMENT="Temporary TAN security data">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true" />
+        <FIELD NAME="bucket" TYPE="char" NOTNULL="true" LENGTH="64" />
+        <FIELD NAME="timecreated" TYPE="int" NOTNULL="true" LENGTH="10" />
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id" />
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="buckettime" UNIQUE="false" FIELDS="bucket, timecreated" />
+        <INDEX NAME="timecreated" UNIQUE="false" FIELDS="timecreated" />
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>
